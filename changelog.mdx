@@ -1,0 +1,127 @@
+---
+title: Changelog
+description: Track the latest updates and improvements in HELLOOO to stay informed on new features.
+---
+
+## Stay Updated
+
+HELLOOO continuously improves to help you organize and manage your project documentation effectively. Review this changelog to see recent releases, new features, bug fixes, and any breaking changes. You receive notifications for major updates in your dashboard at `https://dashboard.example.com`.
+
+<Callout kind="tip">
+Subscribe to email updates via your account settings to get notified about new releases automatically.
+</Callout>
+
+## Recent Releases
+
+Check the latest versions below. Each release includes detailed changes to keep your documentation workflows smooth.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time collaboration editing for shared documentation spaces
+- Introduced custom brand color support (e.g., `#3B82F6` for your projects)
+- New search filters by tags and version history
+
+## Improvements
+
+- Enhanced performance for pages with 50+ components, reducing load time by 40%
+- Better mobile responsiveness for documentation previews
+
+## Bug Fixes
+
+- Fixed markdown parsing errors with nested lists
+- Resolved sync issues when editing via API
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Integrated version control with git-like branching for docs
+- Added export to PDF and Markdown formats directly from the editor
+
+## Bug Fixes
+
+- Corrected authentication token refresh failures during long sessions
+- Fixed image upload limits exceeding `{2MB}` thresholds
+
+## Improvements
+
+- Streamlined sidebar navigation for multi-page projects
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+
+## Breaking Changes
+
+- Updated API endpoints: Replace `/v0/docs` with `/v1/spaces/{spaceId}/pages`
+- Removed legacy YAML frontmatter validation (now stricter parsing)
+
+## New Features
+
+- Core documentation workspace with MDX component support
+- Initial API for programmatic doc management at `https://api.example.com`
+- Dashboard overview for all your projects
+
+## Initial Setup
+
+- Basic authentication via API keys (`YOUR_API_KEY`)
+
+</Update>
+
+## Upgrade Instructions
+
+Follow these steps to update your HELLOOO instance to the latest version.
+
+<Steps>
+  <Step title="Check Current Version" icon="check-circle">
+
+Review your dashboard at `https://dashboard.example.com/settings` to confirm your installed version.
+
+  </Step>
+  <Step title="Backup Data" icon="database">
+
+Export your spaces:
+
+````bash
+curl -H "Authorization: Bearer YOUR_API_KEY" \
+  https://api.example.com/v1/spaces/{spaceId}/export
+````
+
+  </Step>
+  <Step title="Run Update" icon="download">
+
+Use the CLI:
+
+````bash
+hellooo update --version latest
+````
+
+  </Step>
+  <Step title="Verify" icon="zap">
+
+Test a page rebuild and check for deprecation warnings.
+
+  </Step>
+</Steps>
+
+## Quick Links
+
+<Columns cols={3}>
+  <Card title="Introduction" icon="book-open" href="/introduction">
+    Get started with HELLOOO basics.
+  </Card>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Set up your first documentation space.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your API access.
+  </Card>
+</Columns>
+
+<Callout kind="info">
+For older changelogs or detailed migration guides, contact support at `support@example.com`.
+</Callout>

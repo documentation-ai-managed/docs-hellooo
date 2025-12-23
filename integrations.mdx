@@ -1,0 +1,178 @@
+---
+title: Integrations and Extensions
+description: Connect HELLOOO with third-party tools to enhance your documentation management.
+---
+
+## Overview
+
+HELLOOO supports seamless integrations with popular tools to streamline your documentation workflows. You can sync changes with GitHub, export content to Markdown or PDF, set up webhooks for real-time notifications, and build custom solutions using the API. These features help you automate updates, share docs externally, and extend functionality without leaving your HELLOOO workspace.
+
+<Columns cols={2}>
+  <Card title="GitHub Sync" icon="github" href="#github-integration">
+    Automatically sync your docs with GitHub repositories for version control.
+  </Card>
+  <Card title="Export Options" icon="download" href="#exports">
+    Generate Markdown or PDF files for sharing and archiving.
+  </Card>
+  <Card title="Webhooks" icon="zap" href="#webhooks">
+    Receive instant notifications on doc changes via webhooks.
+  </Card>
+  <Card title="API Access" icon="code" href="#api-access">
+    Programmatically manage docs with RESTful API endpoints.
+  </Card>
+</Columns>
+
+## GitHub Integration
+
+Connect your HELLOOO workspace to GitHub to push documentation changes directly to a repository. This keeps your docs in sync with code changes and enables collaborative editing.
+
+<Steps>
+  <Step title="Create GitHub App" icon="settings">
+    In GitHub, navigate to Settings > Developer settings > GitHub Apps. Create a new app with permissions for `contents:write` and `pull_requests`.
+  </Step>
+  <Step title="Configure in HELLOOO" icon="link">
+    Go to HELLOOO Settings > Integrations > GitHub. Enter your app credentials: App ID, Installation ID, and Private Key.
+  </Step>
+  <Step title="Select Repository" icon="git-branch">
+    Choose the target repository and branch. Test the connection to verify sync.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Enable two-way sync to pull changes from GitHub back into HELLOOO.
+</Callout>
+
+## Export to Markdown or PDF
+
+Export your documentation for offline use, embedding, or external publishing.
+
+<Tabs>
+  <Tab title="Markdown" icon="file-text">
+    <CodeGroup tabs="CLI,API">
+      ```bash
+      hellooo export --workspace your-workspace --format md --output docs/
+      ```
+      ```javascript
+      const response = await fetch('https://api.example.com/v1/export/markdown', {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer YOUR_API_KEY' },
+        body: JSON.stringify({ workspaceId: 'ws_123' })
+      });
+      ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="PDF" icon="file">
+    <CodeGroup tabs="CLI,API">
+      ```bash
+      hellooo export --workspace your-workspace --format pdf --output reports/
+      ```
+      ```javascript
+      const response = await fetch('https://api.example.com/v1/export/pdf', {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer YOUR_API_KEY' },
+        body: JSON.stringify({ workspaceId: 'ws_123', includeImages: true })
+      });
+      ```
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+## Webhook Setup
+
+Set up webhooks to trigger actions on events like doc updates or page publishes. HELLOOO sends POST requests to your endpoint with event payloads.
+
+### Configuration Steps
+
+<Steps>
+  <Step title="Create Webhook" icon="plus">
+    In HELLOOO Settings > Webhooks, click "New Webhook". Enter your endpoint URL, e.g., `https://your-webhook-url.com/hellooo`.
+  </Step>
+  <Step title="Select Events" icon="zap">
+    Choose events: `doc.updated`, `page.published`, `workspace.member_added`.
+  </Step>
+  <Step title="Verify Endpoint" icon="check-circle">
+    HELLOOO sends a challenge payload. Respond with the `challenge` value to confirm.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="Node.js,Python">
+  ```javascript
+  app.post('/hellooo', (req, res) => {
+    if (req.body.type === 'url_verification') {
+      res.send({ challenge: req.body.challenge });
+    } else {
+      console.log('Event:', req.body);
+      // Handle doc.updated event
+    }
+    res.status(200).end();
+  });
+  ```
+  ```python
+  from flask import Flask, request, jsonify
+
+  app = Flask(__name__)
+
+  @app.route('/hellooo', methods=['POST'])
+  def webhook():
+      data = request.json
+      if data['type'] == 'url_verification':
+          return jsonify({'challenge': data['challenge']})
+      print('Event:', data)
+      return '', 200
+  ```
+</CodeGroup>
+
+<Callout kind="alert">
+  Secure your webhook endpoint with HMAC signatures. Verify the `X-Hellooo-Signature` header using your webhook secret.
+</Callout>
+
+## API Access for Custom Workflows
+
+Build custom integrations using HELLOOO's REST API at `https://api.example.com/v1`. Authenticate with `Authorization: Bearer YOUR_API_KEY`.
+
+<ParamField path="workspaceId" param-type="string" required="true">
+  Your workspace identifier, e.g., `ws_abc123`.
+</ParamField>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer token obtained from HELLOOO Settings > API Keys.
+</ParamField>
+
+### Example: List Documents
+
+<Request tabs="cURL,JavaScript">
+  ```bash
+  curl -X GET https://api.example.com/v1/documents \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -H "Content-Type: application/json"
+  ```
+  ```javascript
+  const response = await fetch('https://api.example.com/v1/documents', {
+    headers: {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json'
+    }
+  });
+  const docs = await response.json();
+  ```
+</Request>
+
+<Response tabs="200">
+  ```json
+  {
+    "documents": [
+      {
+        "id": "doc_123",
+        "title": "Getting Started",
+        "updatedAt": "2024-01-15T10:30:00Z"
+      }
+    ],
+    "page": 1,
+    "total": 50
+  }
+  ```
+</Response>
+
+<Expandable title="Advanced API Usage">
+  Use pagination with `?page=2&limit=20`. Rate limits apply: `<100` requests per minute.
+</Expandable>

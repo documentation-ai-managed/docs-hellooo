@@ -1,0 +1,143 @@
+---
+title: Getting Started with HELLOOO
+description: Set up your HELLOOO account and create your first documentation space in just a few minutes.
+---
+
+## Prerequisites
+
+<Callout kind="info">
+
+Before you begin, ensure you have:
+- A modern web browser like Chrome, Firefox, or Safari
+- An email address for account verification
+- No prior account on HELLOOO (sign up fresh for this guide)
+
+</Callout>
+
+## Create Your HELLOOO Account
+
+Follow these steps to register and set up your account quickly.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Visit `https://app.hellooo.com/signup` and enter your email address and a strong password.
+
+    Click **Create Account**. HELLOOO sends a verification email immediately.
+
+    <Image
+      src="https://via.placeholder.com/800x400/3B82F6/white?text=HELLOOO+Signup"
+      alt="HELLOOO signup form"
+      width="800"
+      height="400"
+    />
+  </Step>
+
+  <Step title="Verify Email" icon="mail">
+    Check your inbox for the verification email from HELLOOO.
+
+    Click the verification link. Your account activates, and you land on the dashboard.
+  </Step>
+
+  <Step title="Create Your First Space" icon="folder-plus">
+    From the dashboard, click **New Space**.
+
+    Enter a name like `My Project Docs` and select **Documentation** as the type.
+
+    Click **Create**. Your new space appears in the sidebar.
+  </Step>
+
+  <Step title="Add Your First Page" icon="file-plus">
+    Inside your space, click **New Page**.
+
+    Choose **Markdown** or **MDX** template. Title it `Welcome`.
+
+    Add basic content:
+
+````mdx
+# Welcome to My Docs
+
+This is your first page in HELLOOO.
+````
+
+    Click **Publish** to make it live.
+  </Step>
+</Steps>
+
+## Basic Interface Tour
+
+Explore the key areas of the HELLOOO interface.
+
+<Columns cols={3}>
+  <Card title="Sidebar" icon="layout-sidebar-left">
+    Navigate spaces and pages. Use search for quick access.
+  </Card>
+
+  <Card title="Editor" icon="edit-3">
+    Write in real-time with live preview. Supports MDX components.
+  </Card>
+
+  <Card title="Preview" icon="eye">
+    See changes instantly. Toggle between edit and read modes.
+  </Card>
+</Columns>
+
+## Customize Your Page with Components
+
+Enhance your pages using built-in components. Here's a multi-language example for embedding code:
+
+<CodeGroup tabs="JavaScript,Python,Bash">
+  ```javascript
+  // Fetch space data
+  const response = await fetch('https://api.hellooo.com/spaces/{spaceId}', {
+    headers: { Authorization: `Bearer ${YOUR_API_KEY}` }
+  });
+  const spaces = await response.json();
+  console.log(spaces);
+  ```
+
+  ```python
+  # Fetch space data
+  import requests
+  response = requests.get(
+      'https://api.hellooo.com/spaces/{spaceId}',
+      headers={'Authorization': f'Bearer {YOUR_API_KEY}'}
+  )
+  spaces = response.json()
+  print(spaces)
+  ```
+
+  ```bash
+  # Fetch space data
+  curl -H "Authorization: Bearer $YOUR_API_KEY" \
+       https://api.hellooo.com/spaces/{spaceId}
+  ```
+</CodeGroup>
+
+## Next Steps
+
+<Callout kind="tip">
+
+Congratulations! You've created your first documentation space. Explore more features next.
+
+</Callout>
+
+<Tabs>
+  <Tab title="Advanced Editing" icon="code">
+    Dive into MDX components like `<Callout>` and `<Steps>`.
+  </Tab>
+
+  <Tab title="Collaboration" icon="users">
+    Invite team members via email from the space settings.
+  </Tab>
+
+  <Tab title="API Integration" icon="zap">
+    Generate an API key in account settings for programmatic access.
+  </Tab>
+</Tabs>
+
+<Expandable title="Troubleshooting Common Issues" default-open="false">
+
+- **Email not received?** Check spam folder or resend verification.
+- **Page not publishing?** Ensure content is valid MDX without syntax errors.
+
+</Expandable>

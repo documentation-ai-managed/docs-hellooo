@@ -1,0 +1,134 @@
+---
+title: Core Features of HELLOOO
+description: Explore the essential capabilities of HELLOOO to streamline your documentation workflow.
+---
+
+## Overview
+
+HELLOOO empowers you to build and maintain comprehensive documentation sites with ease. You create pages using familiar Markdown and MDX syntax, collaborate in real-time, organize content efficiently, and customize every aspect to match your brand. These core features form the foundation of your documentation workflow.
+
+## Key Features
+
+<Columns cols={2}>
+  <Card title="Page Creation and Editing" icon="edit-3" href="#page-creation">
+    Build rich documentation pages with intuitive editing tools and MDX support.
+  </Card>
+  <Card title="Collaboration and Sharing" icon="users" href="#collaboration">
+    Work with your team and share docs securely across platforms.
+  </Card>
+  <Card title="Search and Organization" icon="search" href="#search">
+    Find content quickly and structure your docs with tags and hierarchies.
+  </Card>
+  <Card title="Customization Options" icon="palette" href="#customization">
+    Tailor themes, layouts, and components to your needs.
+  </Card>
+</Columns>
+
+## Page Creation and Editing
+
+Start building your docs immediately. You create new pages from the dashboard, choose templates, and edit using a live preview editor that supports full MDX syntax.
+
+<Steps>
+  <Step title="Create a New Page" icon="plus">
+    Navigate to the dashboard and click `New Page`. Select a template like "API Reference" or "Guide".
+  </Step>
+  <Step title="Edit Content" icon="edit">
+    Use the split-view editor. Write Markdown on the left; see live rendering on the right.
+
+````markdown
+# My First Page
+
+This is **bold** text with a [link](/docs/next).
+````
+
+  </Step>
+  <Step title="Publish" icon="upload">
+    Save and publish. Changes go live instantly or schedule for later.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Enable version history to track changes and revert if needed.
+</Callout>
+
+## Collaboration and Sharing
+
+Invite team members to co-edit pages in real-time. You control permissions and generate shareable links.
+
+<Tabs>
+  <Tab title="Team Invite" icon="mail">
+    Send invites via email. Set roles: Editor, Viewer, or Admin.
+
+    ```
+    https://dashboard.example.com/invite?token=YOUR_TOKEN
+    ```
+  </Tab>
+  <Tab title="Public Sharing" icon="share-2">
+    Toggle public access for read-only views. Embed pages in your site.
+
+    <Image
+      src="https://example.com/embed-preview.png"
+      alt="Embedded documentation page"
+      width="600"
+      height="400"
+    />
+  </Tab>
+  <Tab title="Export Options" icon="download">
+    Export to PDF, HTML, or Markdown ZIP.
+  </Tab>
+</Tabs>
+
+## Search and Organization Tools
+
+Powerful search indexes your content automatically. You organize with tags, folders, and sidebar navigation.
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  // Search via API
+  const results = await fetch('https://api.example.com/search?q=authentication');
+  const data = await results.json();
+  console.log(data.hits); // Array of matching pages
+  ```
+  ```python
+  # Search via API
+  import requests
+  response = requests.get('https://api.example.com/search', params={'q': 'authentication'})
+  data = response.json()
+  print(data['hits'])  # List of matching pages
+  ```
+</CodeGroup>
+
+Use tags like `api`, `guide` for filtering. Folders create nested navigation.
+
+```mermaid
+graph TD
+    A[Docs Root] --> B[API]
+    A --> C[Guides]
+    B --> D[Auth]
+    C --> E[Quickstart]
+```
+
+## Customization Options
+
+Match your brand with themes and custom components. Edit the global config file.
+
+<Expandable title="Advanced Theme Config" default-open="false">
+
+Update `theme.config.js`:
+
+````javascript
+// theme.config.js
+export default {
+  color: '#3B82F6',  // HELLOOO brand blue
+  logo: '/logo.svg',
+  components: {
+    Callout: { icon: 'star' }
+  }
+};
+````
+
+</Expandable>
+
+<Callout kind="info">
+  Customize further with CSS variables and custom MDX components. See the [full theme guide](#customization) for details.
+</Callout>

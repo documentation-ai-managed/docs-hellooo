@@ -1,0 +1,109 @@
+---
+title: Welcome to HELLOOO
+description: Discover HELLOOO, your default documentation space for organizing and managing project documentation efficiently.
+---
+
+## Overview
+
+HELLOOO provides a centralized hub for your project documentation. You create organized spaces, collaborate with teams, and publish polished docs with minimal effort. This platform handles versioning, search, and custom branding so you focus on content.
+
+## Key Features
+
+HELLOOO stands out with powerful tools for documentation management.
+
+<Columns cols={3}>
+  <Card title="Organized Spaces" icon="folder" href="/spaces">
+    Group docs by project or team. Nest pages hierarchically for intuitive navigation.
+  </Card>
+  <Card title="Real-time Collaboration" icon="users" href="/collaboration">
+    Edit docs together with live previews and version history to avoid conflicts.
+  </Card>
+  <Card title="Advanced Search" icon="search" href="/search">
+    Find content instantly with full-text search and AI-powered summaries.
+  </Card>
+</Columns>
+
+## Quick Start
+
+Set up your first documentation space in under 5 minutes.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Visit `https://app.helloOO.com` and create a free account. No credit card required.
+  </Step>
+  <Step title="Create a Space" icon="plus">
+    Click **New Space** from the dashboard. Name it (e.g., "My Project Docs") and select a template.
+  </Step>
+  <Step title="Add Your First Page" icon="file-text">
+    Use the editor to write markdown or import from GitHub. Preview changes live.
+  </Step>
+  <Step title="Publish" icon="globe">
+    Customize your domain and share the live site. Track views with built-in analytics.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Start with the default template—it includes placeholders for API docs, changelogs, and FAQs.
+</Callout>
+
+## Quick Navigation
+
+Jump to essential guides from here.
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="zap" href="/quickstart">
+    Build your first doc site step-by-step.
+  </Card>
+  <Card title="Authentication" icon="lock" href="/authentication">
+    Secure your spaces with API keys and OAuth.
+  </Card>
+  <Card title="Customization" icon="palette" href="/customization">
+    Brand your docs with themes and logos.
+  </Card>
+  <Card title="Changelog" icon="git-commit" href="/changelog">
+    Stay updated with the latest releases.
+  </Card>
+</Columns>
+
+## Embed HELLOOO in Your App
+
+Integrate documentation directly into your product.
+
+<CodeGroup tabs="React,Vanilla JS">
+  ```jsx
+  import { HelloooEmbed } from '@helloOO/embed';
+
+  function DocsViewer() {
+    return (
+      <HelloooEmbed
+        spaceId="your-space-id"
+        apiKey="YOUR_API_KEY"
+        theme="light"
+      />
+    );
+  }
+  ```
+  ```javascript
+  const embed = document.createElement('helloOO-embed');
+  embed.setAttribute('space-id', 'your-space-id');
+  embed.setAttribute('api-key', 'YOUR_API_KEY');
+  document.body.appendChild(embed);
+  ```
+</CodeGroup>
+
+## Why Choose HELLOOO
+
+You select HELLOOO for its balance of simplicity and power. Unlike static site generators, it offers live editing without deployments. Compare setups:
+
+<Tabs>
+  <Tab title="HELLOOO" icon="star">
+    No Git required. Edit visually or via markdown. Instant previews and publishing.
+  </Tab>
+  <Tab title="Alternatives" icon="git-branch">
+    Requires builds and hosting. Manual deploys slow iteration.
+  </Tab>
+</Tabs>
+
+<Callout kind="success">
+  Over 10,000 teams trust HELLOOO for scalable documentation. Join them today.
+</Callout>
